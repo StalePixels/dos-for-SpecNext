@@ -2,7 +2,7 @@
 
 `build.py` makes `build/dos/freedos.zip`. Extract the zip into the root of the Next's SD card. The PC then starts FreeDOS from the card as drive C.
 
-The core's boot ROM loads `KERNEL.SYS`, so the card needs no boot sector. `boot/README.md` says which cards it can start from.
+The core's own ROM loads `KERNEL.SYS`, so the card needs no boot sector. The core's repository says which cards it can start from: `boot/README.md` in PCXT for SpecNext, and `bios/README.md` in Next186 for SpecNext.
 
 ## Build
 
@@ -52,20 +52,20 @@ DOS sees all the files on the card, and the Next needs them.
 
 The zip has no EMS driver. The driver for this hardware is Lo-tech's LTEMM, and its licence is not a free one.
 
-You can add it yourself on a board with 2 MB or more:
+You can add it yourself for PCXT, on a board with 2 MB or more:
 
-1. Copy `upstream/pcxt/hdd/LTEMM-r01/LTEMM1MB.EXE` to `FREEDOS` on the card.
+1. Copy `hdd/LTEMM-r01/LTEMM1MB.EXE` of [PCXT for Spartan-6](https://github.com/spark2k06/PCXT_Xilinx_Spartan_6) to `FREEDOS` on the card.
 2. In `FDCONFIG.SYS`, add this line after the `USE!UMBS.SYS` line:
 
 ```
 DEVICEHIGH=\FREEDOS\LTEMM1MB.EXE /P:C000 /X /N
 ```
 
-Do not add it on a KS1 with 1 MB. That board has no EMS memory, but the driver still reports 1 MB, and programs that use it lose their data.
+Do not add it on a KS1 with 1 MB. That board has no EMS memory, but the driver still reports 1 MB, and programs that use it lose their data. Do not add it for Next186 on a KS1 or KS2, which has only 256 KB of EMS memory there.
 
 ## 8086 programs only
 
-The CPU is an 8088, and many FreeDOS programs need a later one. Check a program before you add it here.
+PCXT has an 8088, and many FreeDOS programs need a later one. Check a program before you add it here.
 
 - Most of the files are from the 8086 set of the FreeDOS 1.4 Floppy Edition.
 - `KERNEL.SYS` is the 8086 FAT32 build of kernel 2046, from the kernel's own release. The Floppy Edition has kernel 2043, which has faults in how it writes to a full disk.

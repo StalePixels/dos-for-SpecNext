@@ -1,4 +1,4 @@
-; FAT32 code that boot32lb86.asm and bootrom.asm share: finds KERNEL.SYS in the
+; FAT32 code that the boot ROMs of the PC cores share: finds KERNEL.SYS in the
 ; root directory with LBA reads and loads it.
 ; You can use and copy source code and binaries under the terms of the
 ; GNU Public License (GPL), version 2 or newer. See www.gnu.org for more.
