@@ -1,0 +1,3 @@
+[submodule "third_party/freedos-kernel"]
+	path = third_party/freedos-kernel
+	url = https://github.com/StalePixels/freedos-kernel-for-SpecNext.git
